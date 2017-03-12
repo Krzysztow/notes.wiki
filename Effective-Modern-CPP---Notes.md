@@ -62,3 +62,10 @@ Examples:
 
         p(rx);               // T's and param's types are still both int
 
+# Item 2 `auto` type deduction:
+
+This deduction is most of the time same as in Itme 1. Deduced type is T. Declaration of the variable (type specifier) corresponds to ParamType.
+
+The difference is for initializer lists. 
+
+
