@@ -20,6 +20,7 @@ The type deduced for T is dependent not just on the type of expr, but also on th
  * If, after ignoring expr’s reference-ness, expr is const, ignore that, too. If it’s volatile, also ignore that. (volatile objects are uncommon. They’re generally used only for implementing device drivers. For details, see Item 40.)
 
 Examples:
+
         template<typename T>
         void f(T& param);       // param is a reference
         int x = 27;             // x is an int
@@ -40,10 +41,6 @@ Examples:
         template<typename T>
         void h(T&& param);       // param is now a universal reference
 
-        int x = 27;              // as before
-        const int cx = x;        // as before
-        const int& rx = x;       // as before
-
         h(x);                    // x is lvalue, so T is int&,
                                  // param's type is also int&
 
@@ -55,13 +52,11 @@ Examples:
 
         h(27);                   // 27 is rvalue, so T is int,
                                  // param's type is therefore int&&
+        template<typename T>
+        void p(T param);         // param is now passed by value
 
-        int x = 27;          // as before
-        const int cx = x;    // as before
-        const int& rx = x;   // as before
+        p(x);                // T's and param's types are both int
 
-        f(x);                // T's and param's types are both int
+        p(cx);               // T's and param's types are again both int
 
-        f(cx);               // T's and param's types are again both int
-
-        f(rx);               // T's and param's types are still both int
+        p(rx);               // T's and param's types are still both int
