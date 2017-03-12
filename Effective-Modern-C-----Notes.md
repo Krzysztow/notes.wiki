@@ -13,6 +13,8 @@ The type deduced for T is dependent not just on the type of expr, but also on th
  * If expr’s type is a reference, ignore the reference part.
  * Then pattern-match expr's type against ParamType to determine T.
 * ParamType is a universal reference.
+ * If expr is an lvalue, both T and ParamType are deduced to be lvalue references. That’s doubly unusual. First, it’s the only situation in template type deduction where T is deduced to be a reference. Second, although ParamType is declared using the syntax for an rvalue reference, its deduced type is an lvalue reference.
+ * If expr is an rvalue, the “normal” (i.e., Case 1) rules apply.
 * ParamType is neither a pointer nor a reference.
 
 Examples:
@@ -32,3 +34,22 @@ Examples:
         void g(const T& param);  // param is now a ref-to-const
 
         g(rx);                   // T is ***int***, param's type is const int&
+
+        template<typename T>
+        void h(T&& param);       // param is now a universal reference
+
+        int x = 27;              // as before
+        const int cx = x;        // as before
+        const int& rx = x;       // as before
+
+        h(x);                    // x is lvalue, so T is int&,
+                                 // param's type is also int&
+
+        h(cx);                   // cx is lvalue, so T is const int&,
+                                 // param's type is also const int&
+
+        h(rx);                   // rx is lvalue, so T is const int&,
+                                 // param's type is also const int&
+
+        h(27);                   // 27 is rvalue, so T is int,
+                                 // param's type is therefore int&&
