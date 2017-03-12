@@ -18,6 +18,7 @@ The type deduced for T is dependent not just on the type of expr, but also on th
 * ParamType is neither a pointer nor a reference (pass by value):
  * As before, if expr’s type is a reference, ignore the reference part.
  * If, after ignoring expr’s reference-ness, expr is const, ignore that, too. If it’s volatile, also ignore that. (volatile objects are uncommon. They’re generally used only for implementing device drivers. For details, see Item 40.)
+* During template type deduction, arguments that are array or function names decay to pointers, unless they’re used to initialize references.
 
 Examples:
 
@@ -60,3 +61,4 @@ Examples:
         p(cx);               // T's and param's types are again both int
 
         p(rx);               // T's and param's types are still both int
+
