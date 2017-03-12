@@ -68,4 +68,9 @@ This deduction is most of the time same as in Itme 1. Deduced type is T. Declara
 
 The difference is for initializer lists. 
 
+    auto x3 = { 27 };    // deduced to be initializer_list<int>
+    auto x4{ 27 };       // ditto
 
+Whereas for templates:
+
+    f({ 11, 23, 9 });         // error! can't deduce type for T
