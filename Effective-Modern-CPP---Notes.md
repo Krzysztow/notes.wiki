@@ -74,3 +74,13 @@ The difference is for initializer lists.
 Whereas for templates:
 
     f({ 11, 23, 9 });         // error! can't deduce type for T
+
+
+# Item 5 Use `auto`:
+* Avoids uninitialized variables
+* Limits verboseness of variable declarations
+* Can directly hold closures (no need for std::functions, which e.g. might take more space (instantiation of the template) it has fixed size, which might be even less than needed -> constructor will allocate more space)
+* Gets rid of `type shortcuts`, e.g. `std::vector<int> v; uint32_t s = v.size()`, because std::vector::size_type not necessarily is uint32_t (portability)
+* Limits unintended copies of objects, implicit conversions, e.g. `std::unordered_map<std::string, int> m; for (const std::pair<std::string, int>& r : m) {...}`, as the pair should be of `const std::string`.
+* Might help in refactoring (type updates automatically)
+* **BUT** sometimes type deduction is wierd...
