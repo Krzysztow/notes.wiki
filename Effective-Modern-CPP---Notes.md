@@ -84,3 +84,7 @@ Whereas for templates:
 * Limits unintended copies of objects, implicit conversions, e.g. `std::unordered_map<std::string, int> m; for (const std::pair<std::string, int>& r : m) {...}`, as the pair should be of `const std::string`.
 * Might help in refactoring (type updates automatically)
 * **BUT** sometimes type deduction is wierd...
+
+# Item 6 Explicitly typed initializer idiom for auto is sometimes necessary:
+* Be ware if expression assigned to `auto` returns some proxy type. E.g. `std::vector<bool>::operator[](int)` which returns `std::vector<bool>::reference`
+* The idiom also expresses desired conversions, e.g. `double foo(); auto = static_cast<float>(foo());`
