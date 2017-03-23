@@ -88,3 +88,11 @@ Whereas for templates:
 # Item 6 Explicitly typed initializer idiom for auto is sometimes necessary:
 * Be ware if expression assigned to `auto` returns some proxy type. E.g. `std::vector<bool>::operator[](int)` which returns `std::vector<bool>::reference`
 * The idiom also expresses desired conversions, e.g. `double foo(); auto = static_cast<float>(foo());`
+
+# Item 7: Brace (Uniform) Initialization:
+ Widget w1;            // call default constructor
+ Widget w2 = w1;       // not an assignment; calls copy ctor
+ w1 = w2;              // an assignment; calls copy operator=
+
+Brace initialization may be used in most of the places. Also it prevents implicit narrowing. 
+If the class defines initializer list constructor, this one will be used, unless following is used `Widget({})`.
